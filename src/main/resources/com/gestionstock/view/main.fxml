@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gestionstock.controller.MainController">
+   <top>
+      <VBox spacing="10" style="-fx-background-color: #f0f0f0;">
+         <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+         </padding>
+         <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Gestion de Stock" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+         </HBox>
+         <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Recherche:"/>
+            <TextField fx:id="searchField" promptText="Nom ou catégorie..." prefWidth="300"/>
+            <Button fx:id="searchButton" text="Rechercher"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="imageSearchButton" text="Recherche par Image" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+         </HBox>
+         <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="addButton" text="Ajouter" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            <Button fx:id="editButton" text="Modifier" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+            <Button fx:id="deleteButton" text="Supprimer" style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Prêt"/>
+         </HBox>
+      </VBox>
+   </top>
+   <center>
+      <TableView fx:id="productsTable" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="imageColumn" text="Image" prefWidth="120"/>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="150"/>
+            <TableColumn fx:id="nomColumn" text="Nom" prefWidth="150"/>
+            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="200"/>
+            <TableColumn fx:id="prixColumn" text="Prix" prefWidth="100"/>
+            <TableColumn fx:id="quantiteColumn" text="Quantité" prefWidth="150"/>
+            <TableColumn fx:id="categorieColumn" text="Catégorie" prefWidth="150"/>
+         </columns>
+      </TableView>
+   </center>
+</BorderPane>
+
